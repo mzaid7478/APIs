@@ -1,15 +1,14 @@
-TODO 
-
 from __future__ import division
 from time import sleep
 import json
+import httplib2
 
 
 h = httplib2.Http()
 
-url = raw_input("Please enter the uri you want to access, \n If left blank the connection will be set to 'http://localhost:5000/rate-limited':   ")
+url = raw_input("Please enter the uri you want to access, \n If left blank the connection will be set to 'http://localhost:5000/catalog':   ")
 if url == '':
-	url = 'http://localhost:5000/rate-limited'
+	url = 'http://localhost:5000/catalog'
 
 
 req_per_minute = float(raw_input("Please specify the number of requests per minute:  ") )
@@ -30,7 +29,7 @@ def SendRequests(url, req_per_minute):
 			SendRequests(url, req_per_minute)
 		else:
 			print  "Number of Requests: ", requests+1 
-			print result.get('response')
+			print result
 		requests = requests + 1 
 		sleep(interval)
 
